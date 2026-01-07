@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Learning Portfolio</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#08ba2e;
+}
+
+/* NAV */
+nav{
+    background:#0d6efd;
+    padding:15px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+nav a{
+    color:#eedddd;
+    margin:8px 15px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1100px;
+    margin:20px auto;
+    background:#c25b5b;
+    padding:25px;
+    border-radius:10px;
+}
+
+/* PROFILE */
+.profile{
+    text-align:center;
+}
+.profile img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+/* HEADINGS */
+h1{color:#0d6efd;}
+h2{margin-top:35px;}
+
+/* CARDS */
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+.card{
+    background:#0968c7;
+    padding:20px;
+    width:260px;
+    border-radius:10px;
+    box-shadow:0 0 8px rgba(0,0,0,0.1);
+}
+
+/* CERTIFICATE */
+.certificate img{
+    width:100%;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* SKILLS */
+.skills{
+    text-align:center;
+}
+.skills span{
+    background:#0d6efd;
+    color:#fff;
+    padding:8px 14px;
+    margin:6px;
+    display:inline-block;
+    border-radius:20px;
+}
+
+/* GITHUB BTN */
+.github-btn{
+    display:inline-block;
+    background:#0d6efd;
+    color:white;
+    padding:12px 20px;
+    border-radius:6px;
+    text-decoration:none;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    z-index:1000;
+    left:0; top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+}
+.modal-content{
+    margin:auto;
+    display:block;
+    max-width:90%;
+    margin-top:60px;
+    border-radius:10px;
+}
+.close{
+    position:absolute;
+    top:15px;
+    right:30px;
+    color:white;
+    font-size:35px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    margin-top:40px;
+    color:gray;
+}
+
+/* 📱 MOBILE RESPONSIVE */
+@media (max-width:768px){
+    .container{
+        margin:10px;
+        padding:20px;
+    }
+
+    .profile img{
+        width:120px;
+        height:120px;
+    }
+
+    .card{
+        width:100%;
+    }
+
+    nav a{
+        margin:5px 10px;
+        font-size:14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#about">About</a>
+<a href="#courses">Courses</a>
+<a href="#certificates">Certificates</a>
+<a href="#skills">Skills</a>
+<a href="#github">GitHub</a>
+</nav>
+
+<div class="container">
+
+<div class="profile">
+<img src="dharani.jpeg">
+
+<h1>DHARANIDHARAN.K</h1>
+<p>Springboard Learner | Web Developer</p>
+</div>
+
+<h2 id="about">About Me</h2>
+<p>
+I am learning web development through Springboard.I am interested creating web development.
+This portfolio is mobile responsive and hosted on GitHub Pages.
+</p>
+
+<h2 id="courses">Courses Completed</h2>
+<div class="cards">
+<div class="card"><h3>HTML5</h3><p>Web structure & tags</p></div>
+<div class="card"><h3>CSS3</h3><p>Layouts & styling</p></div>
+<div class="card"><h3>JavaScript</h3><p>Basic scripting</p></div>
+<div class="card"><h3>Networking and web development</h3><p>Basic networking & web technology</p></div>
+<div class="card"><h3>Fundamentals of Java programming</h3><p>Basic Java programming</p></div>
+<div class="card"><h3>Front web developer Modern HTML CSS Javascript</h3><p>Modern HTML CSS JS</p></div>
+
+</div>
+
+<h2 id="certificates">Certificates</h2>
+<div class="cards">
+<div class="card certificate">
+<h3>HTML Certificate</h3>
+<img src="HTMl5.jpeg" onclick="openModal(this.src)">
+</div>
+<div class="card certificate">
+<h3>CSS3 Certificate</h3>
+<img src="CSS3.jpeg" onclick="openModal(this.src)">
+</div>
+<div class="card certificate">
+<h3>Networking Web technology Certificate</h3>
+<img src="Web tech.jpeg" onclick="openModal(this.src)">
+</div>
+<div class="card certificate">
+<h3>Javascript Certificate</h3>
+<img src="javascript.jpeg" onclick="openModal(this.src)">
+</div>
+<div class="card certificate">
+<h3>Fundamentals of java programming Certificate</h3>
+<img src="java.jpeg" onclick="openModal(this.src)">
+</div>
+<div class="card certificate">
+<h3>Frontend Web development modern HTML CSS Javascript Certificate</h3>
+<img src="Frontend.jpeg" onclick="openModal(this.src)">
+</div>
+</div>
+
+<h2 id="skills">Skills</h2>
+<div class="skills">
+<span>Basic HTML</span>
+<span>Basic CSS</span>
+<span>C</span>
+<span>JAVA</span>
+<span>C++</span>
+</div>
+
+<h2 id="github">GitHub</h2>
+<a class="github-btn" href="https://github.com/Dharani12-coder/Do_To_List" target="_blank">
+Visit My GitHub
+</a>
+
+<footer>
+© 2026 My Learning Portfolio
+</footer>
+
+</div>
+
+<!-- MODAL -->
+<div id="popup" class="modal" onclick="closeModal()">
+<span class="close">&times;</span>
+<img id="popup-img" class="modal-content">
+</div>
+
+<script>
+function openModal(src){
+    document.getElementById("popup").style.display="block";
+    document.getElementById("popup-img").src=src;
+}
+function closeModal(){
+    document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
+
